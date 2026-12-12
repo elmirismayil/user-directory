@@ -9,3 +9,9 @@ export function filterUsers(users, options = {}) {
     .filter((u) => u.name.toLowerCase().includes(q))
     .filter((u) => !favOnly || favs.includes(u.id));
 }
+
+export function sortUsers(users, key = "name") {
+  return [...users].sort(
+    (a, b) => a[key].localeCompare(b[key]) || a.name.localeCompare(b.name),
+  );
+}
