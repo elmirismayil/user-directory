@@ -3,7 +3,7 @@
 Search users from an API, mark favorites, read their posts and sort the list.
 Users and posts are cached in localStorage.
 
-**Live:** https://YOUR-USERNAME.github.io/YOUR-REPO/
+**Live:** https://elmirismayil.github.io/user-directory/
 
 ## Run locally
 
@@ -20,7 +20,6 @@ npm start
 
 **Which SDLC phase was the hardest for you, and why?**
 
-<!-- TODO: replace this with your own answer -->
 
 Testing was the hardest phase for me. To write tests I first had to move the
 filter logic out of main.js into a pure function, because code that touches
