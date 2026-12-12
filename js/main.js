@@ -1,7 +1,7 @@
 // js/main.js
 import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
-import { filterUsers } from "./filter.js";
+import { filterUsers, sortUsers } from "./filter.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
 import { renderUsers, showMessage } from "./ui.js";
 
@@ -17,12 +17,13 @@ const state = {
   favs: load(KEYS.favs, []),
   search: "",
   favOnly: false,
+  sort: "name",
   openId: null, // user whose posts are shown
   posts: null, // titles of that user's posts (null = loading)
 };
 
 function visibleUsers() {
-  return filterUsers(state.users, state);
+  return sortUsers(filterUsers(state.users, state), state.sort);
 }
 
 const render = () =>
@@ -60,6 +61,11 @@ async function openPosts(id) {
     showMessage(err.message, true);
   }
 }
+
+document.getElementById("sort").addEventListener("change", (e) => {
+  state.sort = e.target.value;
+  render();
+});
 
 document.getElementById("list").addEventListener("click", (e) => {
   const li = e.target.closest("li[data-id]");
