@@ -1,0 +1,18 @@
+body {
+  font-family: sans-serif;
+  max-width: 700px;
+  margin: 2rem auto;
+}
+li {
+  padding: 6px 0;
+}
+.fav {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.name {
+  cursor: pointer;
+  font-weight: bold;
+}
